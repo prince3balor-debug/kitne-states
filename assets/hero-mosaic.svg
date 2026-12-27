@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96" fill="none">
+  <rect x="0" y="0" width="64" height="48" fill="#C4F041"/>
+  <circle cx="32" cy="24" r="14" fill="#111214"/>
+  <rect x="64" y="0" width="64" height="48" fill="#E4E4E7"/>
+  <polygon points="64,48 128,0 128,48" fill="#111214"/>
+  <rect x="128" y="0" width="64" height="48" fill="#C4F041"/>
+  <path d="M128 48C128 21.5 149.5 0 176 0H192V48H128Z" fill="#161618"/>
+  <rect x="192" y="0" width="64" height="48" fill="#161618"/>
+  <rect x="208" y="12" width="32" height="24" rx="12" fill="#C4F041"/>
+  <rect x="256" y="0" width="64" height="48" fill="#E4E4E7"/>
+  <polygon points="288,8 308,24 288,40 268,24" fill="#C4F041"/>
+
+  <rect x="0" y="48" width="64" height="48" fill="#161618"/>
+  <path d="M0 96C0 69.5 21.5 48 48 48H64V96H0Z" fill="#E4E4E7"/>
+  <rect x="64" y="48" width="64" height="48" fill="#C4F041"/>
+  <circle cx="96" cy="72" r="12" fill="#FFFFFF"/>
+  <rect x="128" y="48" width="64" height="48" fill="#F0F0F0"/>
+  <circle cx="160" cy="72" r="16" fill="#C4F041"/>
+  <rect x="192" y="48" width="64" height="48" fill="#C4F041"/>
+  <polygon points="192,48 256,96 192,96" fill="#111214"/>
+  <rect x="256" y="48" width="64" height="48" fill="#161618"/>
+  <circle cx="288" cy="72" r="13" fill="#C4F041"/>
+</svg>
