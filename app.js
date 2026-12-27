@@ -197,6 +197,8 @@
     inspectorPct: document.getElementById("inspector-pct"),
     inspectorVisitors: document.getElementById("inspector-visitors"),
     unvisitedSummary: document.getElementById("unvisited-summary"),
+    flourishMetricSelect: document.getElementById("flourish-metric-select"),
+    flourishDimSelect: document.getElementById("flourish-dim-select"),
     flourishChart: document.getElementById("flourish-chart"),
     categoryInsight: document.getElementById("category-insight"),
     placesList: document.getElementById("places-list"),
@@ -697,24 +699,22 @@
   // Flourish-Style Interactive Category Analytics (#insights)
   // =========================================================================
   function setupFlourishControls() {
-    document.querySelectorAll("[data-dim]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-dim]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state.flourishDim = btn.dataset.dim;
+    if (els.flourishDimSelect) {
+      els.flourishDimSelect.value = state.flourishDim;
+      els.flourishDimSelect.addEventListener("change", (e) => {
+        state.flourishDim = e.target.value;
         state.selectedCategoryKey = null;
         renderFlourishChart();
       });
-    });
+    }
 
-    document.querySelectorAll("[data-metric]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-metric]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state.flourishMetric = btn.dataset.metric;
+    if (els.flourishMetricSelect) {
+      els.flourishMetricSelect.value = state.flourishMetric;
+      els.flourishMetricSelect.addEventListener("change", (e) => {
+        state.flourishMetric = e.target.value;
         renderFlourishChart();
       });
-    });
+    }
   }
 
   function getCategoryGroups(dim) {
@@ -754,16 +754,21 @@
     });
   }
 
+  const CATEGORY_DOT_COLORS = ["#111214", "#6B9200", "#5A4CA6", "#C84B7A"];
+
   function renderFlourishChart() {
     const groups = getCategoryGroups(state.flourishDim);
     const metric = state.flourishMetric;
 
+    const maxCountries = Math.max(11, ...members.map((m) => m.countryCount));
+    const maxTotal = Math.max(33, ...members.map((m) => m.totalVisited));
+
     const metricCfg = {
-      states: { getVal: (g) => g.avgStates, getDot: (m) => m.stateCount, max: 28, unit: "states", fmt: (v) => v.toFixed(1) },
-      uts: { getVal: (g) => g.avgUts, getDot: (m) => m.utCount, max: 8, unit: "UTs", fmt: (v) => v.toFixed(1) },
-      countries: { getVal: (g) => g.avgCountries, getDot: (m) => m.countryCount, max: 12, unit: "countries", fmt: (v) => v.toFixed(1) },
-      total: { getVal: (g) => g.avgTotal, getDot: (m) => m.totalVisited, max: 36, unit: "places", fmt: (v) => v.toFixed(1) },
-      coverage: { getVal: (g) => g.uniqueIndiaCount, getDot: (m) => m.totalIndia, max: 36, unit: "/ 36 India", fmt: (v) => `${v} / 36` }
+      states: { getVal: (g) => g.avgStates, getDot: (m) => m.stateCount, max: 28, unit: "states", fmt: (v) => `avg ${v.toFixed(1)}` },
+      uts: { getVal: (g) => g.avgUts, getDot: (m) => m.utCount, max: 8, unit: "UTs", fmt: (v) => `avg ${v.toFixed(1)}` },
+      countries: { getVal: (g) => g.avgCountries, getDot: (m) => m.countryCount, max: maxCountries, unit: "countries", fmt: (v) => `avg ${v.toFixed(1)}` },
+      total: { getVal: (g) => g.avgTotal, getDot: (m) => m.totalVisited, max: maxTotal, unit: "places", fmt: (v) => `avg ${v.toFixed(1)}` },
+      coverage: { getVal: (g) => g.uniqueIndiaCount, getDot: (m) => m.totalIndia, max: 36, unit: "India regions", fmt: (v) => `${v} / 36` }
     }[metric];
 
     if (!state.selectedCategoryKey || !groups.some((g) => g.key === state.selectedCategoryKey)) {
@@ -773,59 +778,95 @@
     els.flourishChart.innerHTML = "";
     const frag = document.createDocumentFragment();
 
-    groups.forEach((g) => {
+    groups.forEach((g, groupIdx) => {
       const val = metricCfg.getVal(g);
-      const barPct = Math.min(100, Math.max(4, (val / metricCfg.max) * 100));
+      const dotColor = CATEGORY_DOT_COLORS[groupIdx % CATEGORY_DOT_COLORS.length];
+      const avgPct = Math.min(100, Math.max(0, (val / metricCfg.max) * 100));
+
+      // Group members by integer score so dots stack cleanly without overlapping
+      const buckets = new Map();
+      g.members.forEach((m) => {
+        const dv = metricCfg.getDot(m);
+        if (!buckets.has(dv)) buckets.set(dv, []);
+        buckets.get(dv).push(m);
+      });
+
+      const maxStack = Math.max(1, ...[...buckets.values()].map((arr) => arr.length));
+      const canvasHeight = Math.max(46, maxStack * 14 + 10);
+
       const dotVals = g.members.map(metricCfg.getDot);
       const minV = dotVals.length ? Math.min(...dotVals) : 0;
       const maxV = dotVals.length ? Math.max(...dotVals) : 0;
 
       const row = document.createElement("div");
       row.className = `flourish-row${g.key === state.selectedCategoryKey ? " is-selected" : ""}`;
-      row.setAttribute("role", "button");
-      row.setAttribute("tabindex", "0");
-      row.setAttribute("aria-pressed", String(g.key === state.selectedCategoryKey));
-
-      // Place anonymous member dots along the track (slightly jittered if equal)
-      const seenPositions = new Map();
-      const dotsHtml = dotVals
-        .map((dv) => {
-          const baseLeft = Math.min(98, Math.max(2, (dv / metricCfg.max) * 100));
-          const dupIdx = seenPositions.get(dv) || 0;
-          seenPositions.set(dv, dupIdx + 1);
-          const jitterY = 50 + ((dupIdx % 3) - 1) * 18;
-          return `<span class="swarm-dot" style="left:${baseLeft.toFixed(1)}%; top:${jitterY}%;"></span>`;
-        })
-        .join("");
 
       row.innerHTML = `
         <div class="flourish-row-head">
           <div>
             <span class="flourish-cat-name">${escapeHtml(g.key)}</span>
-            <span class="flourish-cat-count">${g.count} members</span>
+            <span class="flourish-cat-count">${g.count} friends</span>
           </div>
-          <span class="flourish-val-badge">${metricCfg.fmt(val)} ${metric === "coverage" ? "" : metricCfg.unit}</span>
+          <span class="flourish-val-badge">${metricCfg.fmt(val)}</span>
         </div>
-        <div class="flourish-track" aria-hidden="true">
-          <div class="flourish-bar" style="width: ${barPct.toFixed(1)}%"></div>
-          <div class="flourish-dots-layer">${dotsHtml}</div>
+        <div class="dot-plot-box">
+          <div class="dot-plot-canvas" style="height:${canvasHeight}px;"></div>
+          <div class="dot-axis-row">
+            <span class="dot-avg-tick" style="left:${avgPct.toFixed(1)}%;" title="Group average: ${val.toFixed(1)}"></span>
+            <span>0</span>
+            <span>${Math.round(metricCfg.max / 2)}</span>
+            <span>${metricCfg.max}</span>
+          </div>
+          ${metric === "coverage" ? `<span class="coverage-bar-wrap" aria-hidden="true"><span class="coverage-bar-fill" style="width:${((g.uniqueIndiaCount / 36) * 100).toFixed(1)}%"></span></span>` : ""}
         </div>
         <div class="flourish-row-foot">
-          <span>Individual range: <strong>${minV}&ndash;${maxV}</strong> ${metric === "coverage" ? "India regions" : metricCfg.unit}</span>
-          <span>Unique India footprint: <strong>${g.uniqueStatesCount}/28 states</strong> &middot; <strong>${g.uniqueUTsCount}/8 UTs</strong></span>
+          <span>Range: <strong>${minV}&ndash;${maxV}</strong> ${metricCfg.unit}</span>
+          <span>Footprint: <strong>${g.uniqueStatesCount}/28 states</strong> &middot; <strong>${g.uniqueUTsCount}/8 UTs</strong></span>
         </div>
       `;
 
-      const selectCat = () => {
+      const canvas = row.querySelector(".dot-plot-canvas");
+      [...buckets.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .forEach(([score, bucketMembers]) => {
+          const col = document.createElement("div");
+          col.className = "dot-col";
+          const pctX = Math.min(98, Math.max(2, (score / metricCfg.max) * 100));
+          col.style.left = `${pctX.toFixed(2)}%`;
+
+          bucketMembers
+            .slice()
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .forEach((m) => {
+              const dotBtn = document.createElement("button");
+              dotBtn.type = "button";
+              dotBtn.className = "person-dot-btn";
+              dotBtn.style.setProperty("--dot-color", dotColor);
+              const unitLabel = score === 1 ? metricCfg.unit.replace(/s$/, "") : metricCfg.unit;
+              dotBtn.setAttribute("aria-label", `${m.name}: ${score} ${unitLabel}. Tap to open map.`);
+
+              dotBtn.addEventListener("mouseenter", (e) => {
+                els.tooltip.innerHTML = `<strong>${escapeHtml(m.name)}</strong><br><span style="color:#FBE067;">${score} ${escapeHtml(unitLabel)} &middot; Click for map</span>`;
+                els.tooltip.hidden = false;
+                moveMapTooltip(e);
+              });
+              dotBtn.addEventListener("mousemove", moveMapTooltip);
+              dotBtn.addEventListener("mouseleave", hideMapTooltip);
+              dotBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                hideMapTooltip();
+                openPersonModal(m.id, dotBtn);
+              });
+
+              col.appendChild(dotBtn);
+            });
+
+          canvas.appendChild(col);
+        });
+
+      row.addEventListener("click", () => {
         state.selectedCategoryKey = g.key;
         renderFlourishChart();
-      };
-      row.addEventListener("click", selectCat);
-      row.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selectCat();
-        }
       });
 
       frag.appendChild(row);
@@ -903,7 +944,7 @@
     const frag = document.createDocumentFragment();
 
     rows.forEach((row, idx) => {
-      const pct = Math.round((row.count / members.length) * 100);
+      const pct = ((row.count / members.length) * 100).toFixed(1);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "place-row-btn";
@@ -913,7 +954,7 @@
         <span class="place-bar-col">
           <span class="place-name">${labelPrefix}${escapeHtml(row.name)}</span>
           <span class="place-mini-track">
-            <span class="place-mini-fill" style="width:${Math.max(row.count ? 3 : 0, pct)}%"></span>
+            <span class="place-mini-fill" style="width:${pct}%"></span>
           </span>
         </span>
         <span class="place-count-chip">${row.count}/${members.length}</span>

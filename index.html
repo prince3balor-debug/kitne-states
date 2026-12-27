@@ -14,14 +14,14 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Kitne States — Friends Travel Atlas" />
-  <meta name="twitter:description" content="Tracking 40 friends across 28 States, 8 Union Territories, and 26 Countries." />
+  <meta name="twitter:description" content="Tracking 41 friends across 28 States, 8 Union Territories, and 27 Countries." />
 
   <link rel="icon" type="image/svg+xml" href="assets/kitne-states-mark.svg" />
 
-  <!-- Optimized Google Fonts with swap -->
+  <!-- Optimized Google Fonts matching video typography (DM Sans + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
@@ -290,25 +290,29 @@
             <div>
               <h3 id="flourish-title" style="margin: 0; font-family: var(--font-display); font-size: 1.25rem;">How Different Categories Explore</h3>
               <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--ink-secondary);">
-                Dots along each bar represent individual member scores anonymously. Click any category row to inspect its unique state footprint.
+                Each dot represents a friend&mdash;tap any dot to open their animated India map, or select a category row to inspect its group footprint.
               </p>
             </div>
 
-            <div class="flourish-controls">
-              <div class="control-row" role="group" aria-label="Group data by category">
-                <span class="control-label">Category</span>
-                <button class="pill-btn is-active" type="button" data-dim="circle">Office vs Outside</button>
-                <button class="pill-btn" type="button" data-dim="occupation">Occupation</button>
-                <button class="pill-btn" type="button" data-dim="gender">Gender</button>
-                <button class="pill-btn" type="button" data-dim="age">Age Bracket</button>
+            <div class="flourish-dropdowns" role="group" aria-label="Category chart selectors">
+              <div class="select-field">
+                <label for="flourish-metric-select" class="sr-only">Select metric</label>
+                <select id="flourish-metric-select" class="chart-select">
+                  <option value="states">States</option>
+                  <option value="uts">UTs</option>
+                  <option value="countries">Countries</option>
+                  <option value="total">Total places</option>
+                  <option value="coverage">Group coverage</option>
+                </select>
               </div>
-              <div class="control-row" role="group" aria-label="Choose metric to visualize">
-                <span class="control-label">Metric</span>
-                <button class="pill-btn is-active" type="button" data-metric="states">Avg States</button>
-                <button class="pill-btn" type="button" data-metric="uts">Avg UTs</button>
-                <button class="pill-btn" type="button" data-metric="countries">Avg Countries</button>
-                <button class="pill-btn" type="button" data-metric="total">Avg Total</button>
-                <button class="pill-btn" type="button" data-metric="coverage">Group Coverage</button>
+              <div class="select-field">
+                <label for="flourish-dim-select" class="sr-only">Select category</label>
+                <select id="flourish-dim-select" class="chart-select">
+                  <option value="circle">By office</option>
+                  <option value="occupation">By occupation</option>
+                  <option value="gender">By gender</option>
+                  <option value="age">By age</option>
+                </select>
               </div>
             </div>
 

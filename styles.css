@@ -33,8 +33,8 @@
   --shadow-lift: 0 8px 24px rgba(17, 18, 20, 0.09), 0 2px 6px rgba(17, 18, 20, 0.04);
   --shadow-modal: 0 24px 80px rgba(11, 10, 14, 0.45);
 
-  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1092,12 +1092,37 @@ button {
   gap: 18px;
 }
 
-.flourish-controls {
+.flourish-dropdowns {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.select-field {
+  flex: 0 1 auto;
+}
+
+.chart-select {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-canvas);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.chart-select:hover,
+.chart-select:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(196, 240, 65, 0.45);
 }
 
 .control-row {
@@ -1105,6 +1130,28 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.pill-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.pill-btn.is-active {
+  background: var(--ink-primary);
+  color: var(--accent-lime);
+  border-color: var(--ink-primary);
 }
 
 .control-label {
@@ -1129,14 +1176,13 @@ button {
   padding: 14px 16px;
   background: var(--bg-canvas);
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .flourish-row:hover,
 .flourish-row.is-selected {
   background: #FFFFFF;
   border-color: var(--ink-primary);
-  transform: translateX(2px);
 }
 
 .flourish-row.is-selected {
@@ -1145,78 +1191,135 @@ button {
 
 .flourish-row-head {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
 .flourish-cat-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 
 .flourish-cat-count {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
   margin-left: 6px;
 }
 
 .flourish-val-badge {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.88rem;
   background: var(--accent-lime);
+  color: var(--ink-primary);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
 }
 
-.flourish-track {
+/* Mobile-safe Stacked Dot Plot Container */
+.dot-plot-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px 8px;
+}
+
+.flourish-row.is-selected .dot-plot-box {
+  background: #F8F9F7;
+}
+
+.dot-plot-canvas {
   position: relative;
-  height: 28px;
-  border-radius: var(--radius-pill);
-  background: rgba(17, 18, 20, 0.06);
-  overflow: visible;
-  display: flex;
-  align-items: center;
+  width: 100%;
+  border-bottom: 1.5px solid rgba(17, 18, 20, 0.16);
 }
 
-.flourish-bar {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, #111214 0%, #2B2E35 100%);
-  transition: width 0.55s var(--ease-out);
-}
-
-.flourish-row.is-selected .flourish-bar {
-  background: linear-gradient(90deg, #9FC91C 0%, #C4F041 100%);
-}
-
-.flourish-dots-layer {
+.dot-col {
   position: absolute;
-  inset: 0;
+  bottom: 4px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 3px;
+}
+
+.person-dot-btn {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  background: var(--dot-color, #111214);
+  box-shadow: 0 1px 3px rgba(17, 18, 20, 0.25);
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s ease;
+}
+
+/* Invisible generous hit target for easy mobile tapping */
+.person-dot-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.person-dot-btn:hover,
+.person-dot-btn:focus-visible {
+  transform: scale(1.45);
+  z-index: 4;
+  box-shadow: 0 0 0 3px var(--accent-lime);
+  outline: none;
+}
+
+.dot-axis-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.dot-avg-tick {
+  position: absolute;
+  top: -8px;
+  width: 2px;
+  height: 9px;
+  background: var(--ink-primary);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.swarm-dot {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 2px solid var(--ink-primary);
-  transform: translate(-50%, -50%);
-  opacity: 0.82;
+.coverage-bar-wrap {
+  margin-top: 8px;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 18, 20, 0.08);
+  overflow: hidden;
+}
+
+.coverage-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-lime);
+  transition: width 0.45s var(--ease-out);
 }
 
 .flourish-row-foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-top: 8px;
   font-size: 0.78rem;
   color: var(--ink-secondary);
@@ -1305,17 +1408,20 @@ button {
 }
 
 .place-mini-track {
-  height: 7px;
+  display: block;
+  width: 100%;
+  height: 9px;
   border-radius: var(--radius-pill);
-  background: rgba(17, 18, 20, 0.08);
+  background: rgba(17, 18, 20, 0.1);
   overflow: hidden;
 }
 
 .place-mini-fill {
+  display: block;
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--accent-lime);
-  border-right: 2px solid var(--ink-primary);
+  box-shadow: inset -2px 0 0 var(--ink-primary);
   transition: width 0.45s var(--ease-out);
 }
 
@@ -1711,6 +1817,32 @@ button {
 
   .friend-card {
     padding: 11px 12px;
+  }
+
+  .flourish-card {
+    padding: 16px;
+  }
+
+  .flourish-row {
+    padding: 12px;
+  }
+
+  .dot-plot-box {
+    padding: 10px 10px 6px;
+  }
+
+  .person-dot-btn {
+    width: 8.5px;
+    height: 8.5px;
+    border-width: 1px;
+  }
+
+  .chart-select {
+    width: 100%;
+  }
+
+  .select-field {
+    flex: 1 1 140px;
   }
 
   .modal-backdrop {
