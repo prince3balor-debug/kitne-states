@@ -1,5 +1,5 @@
 /**
- * Kitne States — Verified Travel Dataset (40 Members)
+ * Kitne States — Verified Travel Dataset (49 Members)
  * Generated from user-verified Excel workbooks & overrides.
  *
  * Future updates: Update `KITNE_STATES_DATA.members` when a new Excel sheet arrives.
@@ -10,7 +10,7 @@ window.KITNE_STATES_DATA = {
     title: "Kitne States",
     totalOfficialStates: 28,
     totalOfficialUTs: 8,
-    lastUpdated: "2026-12-27"
+    lastUpdated: "2026-12-30"
   },
 
   // Official list of 28 States + 8 Union Territories of India with map codes & types
@@ -98,7 +98,7 @@ window.KITNE_STATES_DATA = {
       age: "30-35",
       states: ["Maharashtra", "Goa", "Telangana", "Uttar Pradesh", "Bihar", "Haryana", "Himachal Pradesh", "Punjab", "Uttarakhand", "West Bengal", "Assam"],
       uts: ["Ladakh", "Chandigarh", "Delhi"],
-      countries: ["India"]
+      countries: ["India", "Japan", "Thailand", "Indonesia"]
     },
     {
       id: "sourabh-sharma",
@@ -196,7 +196,7 @@ window.KITNE_STATES_DATA = {
       occupation: "Non-Government",
       age: "25-30",
       states: ["Himachal Pradesh", "Punjab", "Uttarakhand", "Haryana", "Rajasthan"],
-      uts: ["Chandigarh", "Delhi"],
+      uts: ["Chandigarh", "Delhi", "Jammu & Kashmir"],
       countries: ["United Arab Emirates", "India"]
     },
     {
@@ -332,8 +332,8 @@ window.KITNE_STATES_DATA = {
       countries: ["India"]
     },
     {
-      id: "pinki",
-      name: "Pinki",
+      id: "pinky",
+      name: "Pinky",
       gender: "Female",
       circle: "Office",
       occupation: "Government",
@@ -404,7 +404,7 @@ window.KITNE_STATES_DATA = {
       circle: "Outside Office",
       occupation: "Non-Government",
       age: "20-25",
-      states: ["Punjab", "Haryana", "Himachal Pradesh", "Madhya Pradesh", "Karnataka", "Rajasthan", "Uttarakhand"],
+      states: ["Punjab", "Haryana", "Himachal Pradesh", "Madhya Pradesh", "Karnataka", "Rajasthan", "Uttarakhand", "Maharashtra"],
       uts: ["Jammu & Kashmir", "Delhi", "Chandigarh"],
       countries: ["India"]
     },
@@ -426,7 +426,7 @@ window.KITNE_STATES_DATA = {
       circle: "Outside Office",
       occupation: "Non-Government",
       age: "25-30",
-      states: ["Uttar Pradesh", "Madhya Pradesh", "Uttarakhand", "Punjab", "Haryana"],
+      states: ["Uttar Pradesh", "Madhya Pradesh", "Uttarakhand", "Punjab", "Haryana", "Himachal Pradesh"],
       uts: ["Delhi", "Chandigarh"],
       countries: ["India"]
     },
@@ -506,6 +506,94 @@ window.KITNE_STATES_DATA = {
       age: "25-30",
       states: ["Uttar Pradesh", "Haryana", "Punjab", "Himachal Pradesh", "Rajasthan", "West Bengal"],
       uts: ["Delhi", "Chandigarh", "Jammu & Kashmir"],
+      countries: ["India"]
+    },
+    {
+      id: "neetu",
+      name: "Neetu",
+      gender: "Female",
+      circle: "Office",
+      occupation: "Government",
+      age: "25-30",
+      states: ["Haryana", "Punjab", "Himachal Pradesh", "Goa", "Uttarakhand", "Uttar Pradesh", "Rajasthan"],
+      uts: ["Chandigarh", "Jammu & Kashmir", "Delhi"],
+      countries: ["India"]
+    },
+    {
+      id: "sunita",
+      name: "Sunita",
+      gender: "Female",
+      circle: "Outside Office",
+      occupation: "Government",
+      age: "35-40",
+      states: ["Goa", "Haryana", "Himachal Pradesh", "Maharashtra", "Meghalaya", "Punjab", "Rajasthan", "Tamil Nadu", "Uttar Pradesh", "Uttarakhand"],
+      uts: ["Andaman & Nicobar Islands", "Chandigarh", "Delhi", "Jammu & Kashmir", "Ladakh"],
+      countries: ["India", "Thailand"]
+    },
+    {
+      id: "neha",
+      name: "Neha",
+      gender: "Female",
+      circle: "Outside Office",
+      occupation: "Government",
+      age: "35-40",
+      states: ["Kerala", "Goa", "Jharkhand", "Madhya Pradesh", "Maharashtra", "Haryana", "Punjab", "Himachal Pradesh", "Uttar Pradesh", "Rajasthan", "Gujarat", "Karnataka", "Uttarakhand"],
+      uts: ["Andaman & Nicobar Islands", "Delhi", "Chandigarh", "Dadra & Nagar Haveli and Daman & Diu"],
+      countries: ["India"]
+    },
+    {
+      id: "mohit",
+      name: "Mohit",
+      gender: "Male",
+      circle: "Outside Office",
+      occupation: "Non-Government",
+      age: "25-30",
+      states: ["Uttar Pradesh", "Gujarat", "Himachal Pradesh"],
+      uts: ["Chandigarh", "Dadra & Nagar Haveli and Daman & Diu"],
+      countries: ["India"]
+    },
+    {
+      id: "shraddha",
+      name: "Shraddha",
+      gender: "Female",
+      circle: "Outside Office",
+      occupation: "Government",
+      age: "25-30",
+      states: ["Uttar Pradesh", "Rajasthan", "Gujarat", "Tamil Nadu", "Jharkhand"],
+      uts: ["Delhi", "Jammu & Kashmir"],
+      countries: ["India"]
+    },
+    {
+      id: "vishwadeep",
+      name: "Vishwadeep",
+      gender: "Male",
+      circle: "Outside Office",
+      occupation: "Non-Government",
+      age: "25-30",
+      states: ["Uttar Pradesh", "Uttarakhand", "Himachal Pradesh", "Telangana"],
+      uts: ["Chandigarh", "Delhi"],
+      countries: ["India"]
+    },
+    {
+      id: "nikhil",
+      name: "Nikhil",
+      gender: "Male",
+      circle: "Outside Office",
+      occupation: "Non-Government",
+      age: "25-30",
+      states: ["Uttar Pradesh", "Haryana", "Punjab", "Uttarakhand", "Himachal Pradesh", "Rajasthan", "Gujarat", "Maharashtra", "Madhya Pradesh"],
+      uts: ["Chandigarh", "Delhi", "Dadra & Nagar Haveli and Daman & Diu", "Jammu & Kashmir"],
+      countries: ["India", "Nepal"]
+    },
+    {
+      id: "mansi",
+      name: "Mansi",
+      gender: "Female",
+      circle: "Outside Office",
+      occupation: "Non-Government",
+      age: "25-30",
+      states: ["Goa", "Uttarakhand", "Himachal Pradesh", "Karnataka", "Kerala", "Uttar Pradesh", "Haryana", "Punjab"],
+      uts: ["Jammu & Kashmir", "Chandigarh", "Delhi"],
       countries: ["India"]
     }
   ]
